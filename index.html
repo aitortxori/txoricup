@@ -462,6 +462,13 @@ dialog p{margin:0 0 14px;font-size:15px;line-height:1.5}
   .champion span{color:inherit}
   .section-head{margin-bottom:5px}
 }
+
+.privateLink{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;color:var(--blue);font-size:15px;text-decoration:none;border:1px solid var(--line);border-radius:12px;background:#1649c706;margin:14px auto 0;font-weight:700}
+.privateLink:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.privateLink .icon{width:17px}
+.privateLink:hover{background:#1649c711}
+.privateLink+.save-note{margin-top:8px}
+@media print{.privateLink{display:none}}
 </style>
 </head>
 <body>
@@ -547,7 +554,8 @@ dialog p{margin:0 0 14px;font-size:15px;line-height:1.5}
     <button type="submit" class="inline" id="submit"><span id="submitText">Guardar resultado</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     <button type="button" id="clear" hidden>Borrar resultado</button>
    </form>
-   <p class="inline save-note"><svg class="icon" aria-hidden="true"><use href="#disk"/></svg><span id="saveText">Resultados solo en este navegador</span></p>
+   <a class="privateLink" href="https://txoricup-resultados.corkyburr33.chatgpt.site/" referrerpolicy="no-referrer"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> Abrir marcador sincronizado</a>
+   <p class="inline save-note"><svg class="icon" aria-hidden="true"><use href="#disk"/></svg><span id="saveText">Modo local · Resultados en este navegador</span></p>
   </div>
   <div class="schedule">
    <div class="section-head"><h2>Orden de juego</h2><div class="progress"><div class="meter" id="meter" aria-hidden="true"></div><span id="count" aria-live="polite"></span></div></div>
@@ -674,6 +682,7 @@ function options(){
     <p>Escribe los dos marcadores y pulsa "Guardar resultado". También puedes tocar la camiseta del ganador si no tienes los puntos o si hay empate.</p>
     <p>Para corregir un resultado, abre el partido desde la lista o el cuadro. Si cambia el ganador, tendrás que volver a introducir los resultados de los cruces afectados.</p>
     <p><b>${canSave?'Los resultados se guardan solo en este navegador.':'El navegador ha bloqueado el guardado. Los resultados se perderán al cerrar.'}</b></p>
+    <p>Para guardar los resultados entre tus dispositivos, abre el marcador sincronizado e inicia sesión con la cuenta de la organización. Los resultados del modo local se guardan por separado.</p>
     <p><b>Sorteo del 15/12/2026</b></p><p>Se fijó el cruce 1BTA contra 2BTA en cuartos y se situó a 2BTB y 1GVEC en mitades distintas para que solo pudieran coincidir en la final. El resto, incluida la repesca, se sorteó con el generador aleatorio de Python y la semilla 1418140279.</p>`);
   $('printTree').onclick=()=>{$('dialog').close();window.print()};
   $('resetAll').onclick=()=>confirmAction('¿Reiniciar el torneo?','Se borrarán todos los resultados y se mantendrá el sorteo original.','Reiniciar',()=>{
@@ -821,7 +830,7 @@ function render(){
   const champ=win(by.f);
   $('banner').hidden=!champ;
   $('champ').textContent=champ||'';
-  $('saveText').textContent=canSave?'Resultados solo en este navegador':'Sin guardado local. No cierres esta página.';
+  $('saveText').textContent=canSave?'Modo local · Resultados en este navegador':'Sin guardado local. No cierres esta página.';
   $('saveText').parentElement.style.display=canSave?'':'flex';
   renderEditor();renderList();renderTree();renderTeams();
 }
